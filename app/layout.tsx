@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "./_compontents/Navbar";
 import Footer from "./_compontents/Footer";
-import Animation from "./_compontents/LoadingAnimation";
+
 import { FiCodepen } from "react-icons/fi";
 import Link from "next/link";
 
@@ -34,13 +34,13 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} relative antialiased dark:bg-[#171923]`}
       >
         <div className="mx-4 flex flex-col dark:text-white lg:mx-auto lg:max-w-[1214px]">
-          <Animation>
+
             <div className="sticky left-0 right-0 top-0 z-30 flex flex-col items-center justify-center">
               <Navbar />
             </div>
 
             <main>{children}</main>
-            <Link href="https://you-editor.vercel.app/" target="_blank">
+            {/* <Link href="https://you-editor.vercel.app/" target="_blank">
               <div className="fixed bottom-20 right-0 z-30 mr-4 flex h-[80px] w-[30px] cursor-pointer flex-col items-center justify-center rounded-full bg-red-400 bg-none sm:right-20 sm:mr-0 sm:w-[80px]">
                 <span className="overflow-hidden text-sm font-semibold opacity-0 sm:opacity-100">
                   {" "}
@@ -48,9 +48,9 @@ export default function RootLayout({
                 </span>{" "}
                 <FiCodepen size={25} />
               </div>
-            </Link>
+            </Link> */}
             <Footer />
-          </Animation>
+     
         </div>
       </body>
     </html>

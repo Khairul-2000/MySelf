@@ -1,387 +1,291 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { photos } from "./images/photo";
-import { BsBrowserChrome } from "react-icons/bs";
-import EducationCard from "./_compontents/EducationCard";
-import Section from "./_compontents/Section";
-import Transition from "./_compontents/Transition";
+import flowmazon from "./images/Photo6.png"
+
 
 export default function Home() {
   return (
-    <div>
-      {/* {loading ? (
-        <motion.div
-          className={`absolute left-0 top-0 z-30 m-0 h-full w-full bg-black p-0 text-center text-white opacity-95`}
-        >
-          <div className="">
-            <Transition />
-          </div>
-        </motion.div>
-      ) : null} */}
+    <div className="portfolio">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap');
 
-      {/* about section */}
-      <Transition>
-        <div className="my-[60px]">
-          <h1 className="animate-typewriter overflow-hidden whitespace-nowrap text-2xl font-bold">
-            Hey, I'm Khairul...
-          </h1>
-          <p>
-            I'm a full-stack developer from Bangladesh. I love to build things
-            that live on the internet.
-          </p>
-        </div>
-        {/* project section */}
-        <section className="my-6">
+        .portfolio { font-family: 'DM Sans', sans-serif; max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+        .hero { padding: 3.5rem 0 3rem; border-bottom: 1px solid #e5e7eb; margin-bottom: 3rem; }
+        .hero-tag { display: inline-block; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #1d4ed8; background: #eff6ff; padding: 4px 12px; border-radius: 99px; margin-bottom: 1.25rem; }
+        .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 400; line-height: 1.1; margin-bottom: 1rem; }
+        .hero h1 em { font-style: italic; color: #6b7280; }
+        .hero p { font-size: 1.05rem; color: #6b7280; max-width: 480px; line-height: 1.7; font-weight: 300; }
+
+        .section { margin-bottom: 3.5rem; }
+        .section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 1.75rem; }
+        .section-label h2 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; font-weight: 400; white-space: nowrap; }
+        .section-label-line { flex: 1; height: 0.5px; background: #e5e7eb; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; background: #e5e7eb; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; }
+        .project-card { background: #ffffff; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; transition: background 0.15s; }
+        .project-card:hover { background: #f9fafb; }
+        .project-thumb { width: 100%; aspect-ratio: 16/9; background: #f3f4f6; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin-bottom: 0.25rem; }
+        .project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .project-thumb-placeholder { font-size: 2rem; opacity: 0.35; }
+        .project-meta { display: flex; align-items: center; justify-content: space-between; }
+        .project-name { font-size: 0.95rem; font-weight: 500; }
+        .project-links { display: flex; gap: 8px; }
+        .project-link { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; border: 1px solid #e5e7eb; color: #6b7280; text-decoration: none; transition: all 0.15s; }
+        .project-link:hover { background: #eff6ff; border-color: transparent; color: #1d4ed8; }
+        .project-desc { font-size: 0.82rem; color: #6b7280; line-height: 1.6; font-weight: 300; }
+        .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.25rem; }
+        .stack-pill { font-size: 11px; padding: 2px 8px; border-radius: 99px; border: 1px solid #e5e7eb; color: #9ca3af; }
+
+        .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+        .edu-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+        .edu-degree { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: #1d4ed8; }
+        .edu-inst { font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
+        .edu-field { font-size: 0.8rem; color: #6b7280; }
+        .edu-result { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid #f3f4f6; display: flex; align-items: baseline; gap: 6px; }
+        .edu-score { font-family: 'DM Serif Display', serif; font-size: 1.5rem; }
+        .edu-max { font-size: 0.8rem; color: #9ca3af; }
+
+        .skills-section { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 2rem; }
+        .skills-intro { font-size: 0.85rem; color: #6b7280; margin-bottom: 1.5rem; max-width: 440px; line-height: 1.6; }
+        .skills-groups { display: flex; flex-direction: column; gap: 1rem; }
+        .skill-group { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+        .skill-group-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: #9ca3af; min-width: 80px; padding-top: 6px; }
+        .skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .skill-chip { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; border: 1px solid #e5e7eb; font-size: 13px; color: #374151; background: #f9fafb; }
+
+        .certs-list { display: flex; flex-direction: column; gap: 12px; }
+        .cert-item { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1.25rem; }
+        .cert-logo { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; border-radius: 8px; background: #f3f4f6; padding: 4px; }
+        .cert-body { flex: 1; }
+        .cert-source { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; color: #9ca3af; margin-bottom: 3px; }
+        .cert-title { font-size: 0.9rem; font-weight: 500; margin-bottom: 2px; }
+        .cert-date { font-size: 0.8rem; color: #6b7280; }
+        .cert-link { font-size: 12px; color: #1d4ed8; text-decoration: none; padding: 5px 12px; border: 1px solid #bfdbfe; border-radius: 99px; white-space: nowrap; flex-shrink: 0; transition: all 0.15s; }
+        .cert-link:hover { background: #eff6ff; }
+
+        @media (max-width: 600px) {
+          .cert-item { flex-wrap: wrap; }
+          .cert-link { width: 100%; text-align: center; }
+          .skill-group { flex-direction: column; gap: 0.5rem; }
+        }
+      `}</style>
+
+      {/* Hero */}
+      <div className="hero">
+        <div className="hero-tag">Available for work</div>
+        <h1>Hey, I&apos;m <em>Khairul</em></h1>
+        <p>
+          Full-stack developer from Bangladesh. I build thoughtful, performant
+          things for the web — from polished UIs to robust server-side systems.
+        </p>
+      </div>
+
+      {/* Projects */}
+      <div className="section">
+        <div className="section-label">
           <h2>Projects</h2>
-          <div className="mt-6 grid items-center justify-center gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="project">
-              <Link
-                href="https://github.com/Khairul-2000/OrganizeMe"
-                target="_blank"
-                className="cursor-pointer"
-              >
-                <div>
-                  <Image
-                    src={photos.project1}
-                    alt="project-1"
-                    height={300}
-                    width={300}
-                    className="mb-[15px] rounded-md"
-                  />
+          <div className="section-label-line" />
+        </div>
+        <div className="projects-grid">
+          {[
+            {
+              emoji: "📋",
+              name: "OrganizeMe",
+              desc: "A secure full-stack to-do app with JWT authentication, built on React (Vite) and Express.js.",
+              stack: ["React", "Express.js", "JWT", "Vite"],
+              github: "https://github.com/Khairul-2000/OrganizeMe",
+              live: "https://organize-me-khairul-islams-projects-c9bdf592.vercel.app/",
+            },
+            {
+              emoji: "🛒",
+              name: "Flowmazon",
+              desc: "Full-featured e-commerce platform with a modern, responsive shopping experience.",
+              stack: ["Next.js", "Tailwind", "Prisma"],
+              github: "https://github.com/Khairul-2000/Flowmazon",
+              live: "https://flowmazon-black.vercel.app/",
+            },
+            {
+              emoji: "🍵",
+              name: "Tea Station",
+              desc: "A sleek tea shop landing page using modern CSS layout with Flexbox and Grid.",
+              stack: ["HTML", "CSS", "Flexbox"],
+              github: "https://github.com/Khairul-2000/Tea-Station",
+              live: "https://fabulous-caramel-876aba.netlify.app/",
+            },
+            {
+              emoji: "🐾",
+              name: "Pet Grooming",
+              desc: "Next.js pet grooming service page with smooth animations using Tailwind and Motion.",
+              stack: ["Next.js", "Tailwind", "Motion"],
+              github: "https://github.com/Khairul-2000/PetGrooming",
+              live: "https://pet-grooming-peach.vercel.app/",
+            },
+            {
+              emoji: "🗺️",
+              name: "Back Roads",
+              desc: "A travel agency website showcasing Flexbox and Grid layout techniques.",
+              stack: ["HTML", "CSS", "Grid"],
+              github: "https://github.com/Khairul-2000/Back-Roads",
+              live: "https://back-roads-webapp.netlify.app/",
+            },
+          ].map((project) => (
+            <div className="project-card" key={project.name}>
+              <div className="project-thumb">
+                <span className="project-thumb-placeholder">{project.emoji}</span>
+              </div>
+              <div className="project-meta">
+                <span className="project-name">{project.name}</span>
+                <div className="project-links">
+                  <Link className="project-link" href={project.github} target="_blank" title="GitHub">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                  </Link>
+                  <Link className="project-link" href={project.live} target="_blank" title="Live demo">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                    </svg>
+                  </Link>
                 </div>
-              </Link>
-              <div className="flex flex-col items-center justify-center">
-                <Link
-                  href="https://organize-me-khairul-islams-projects-c9bdf592.vercel.app/"
-                  className="animate-spin cursor-pointer"
-                  target="_blank"
-                >
-                  <BsBrowserChrome size={25} />
-                </Link>
+              </div>
+              <p className="project-desc">{project.desc}</p>
+              <div className="project-stack">
+                {project.stack.map((s) => (
+                  <span className="stack-pill" key={s}>{s}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
 
-                <h3>OrganizeMe</h3>
-                <p>
-                  A simple and secure full-stack to-do app built with React
-                  (Vite) on the frontend and Express.js on the backend, using
-                  JWT for authentication.
-                </p>
+      {/* Education */}
+      <div className="section">
+        <div className="section-label">
+          <h2>Education</h2>
+          <div className="section-label-line" />
+        </div>
+        <div className="edu-grid">
+          {[
+            {
+              degree: "Bachelor's",
+              institution: "East West University",
+              field: "Computer Science & Engineering",
+              score: "3.48",
+              max: "4.0 CGPA",
+            },
+            {
+              degree: "HSC",
+              institution: "Dr. Mahbubur Rahman Mollah College",
+              field: "Higher Secondary Certificate",
+              score: "5.0",
+              max: "5.0 GPA",
+            },
+            {
+              degree: "SSC",
+              institution: "Motijheel Model High School",
+              field: "Secondary School Certificate",
+              score: "5.0",
+              max: "5.0 GPA",
+            },
+          ].map((edu) => (
+            <div className="edu-card" key={edu.degree}>
+              <div className="edu-degree">{edu.degree}</div>
+              <div className="edu-inst">{edu.institution}</div>
+              <div className="edu-field">{edu.field}</div>
+              <div className="edu-result">
+                <span className="edu-score">{edu.score}</span>
+                <span className="edu-max">/ {edu.max}</span>
               </div>
             </div>
+          ))}
+        </div>
+      </div>
 
-            <div className="project">
-              <Link
-                href="https://github.com/Khairul-2000/Flowmazon"
-                target="_blank"
-              >
-                <Image
-                  src={photos.project2}
-                  alt="project-1"
-                  height={300}
-                  width={300}
-                  className="mb-[15px] rounded-md"
-                ></Image>
-              </Link>
-              <div className="flex flex-col items-center justify-center">
-                <Link
-                  href="https://flowmazon-black.vercel.app/"
-                  className="animate-spin cursor-pointer"
-                  target="_blank"
-                >
-                  <BsBrowserChrome size={25} />
-                </Link>
-                <h3>Flowmazon</h3>
-                <p>
-                  Flowmazon is a full-featured e-commerce website built using
-                  the latest technologies, offering a modern and responsive
-                  shopping experience.
-                </p>
-              </div>
-            </div>
-
-            <div className="project">
-              <Link
-                href="https://github.com/Khairul-2000/Tea-Station"
-                target="_blank"
-              >
-                <Image
-                  src={photos.project3}
-                  alt="project-1"
-                  height={300}
-                  width={300}
-                  className="mb-[15px] rounded-md"
-                ></Image>
-              </Link>
-              <div className="flex flex-col items-center justify-center">
-                <Link
-                  href="https://fabulous-caramel-876aba.netlify.app/"
-                  className="animate-spin cursor-pointer"
-                  target="_blank"
-                >
-                  <BsBrowserChrome size={25} />
-                </Link>
-                <h3>Tea-Station</h3>
-                <p>
-                  A simple HTML and CSS project that showcases a modern and
-                  sleek design for a tea shop. Built with Flexbox and Grid.
-                </p>
-              </div>
-            </div>
-            <div className="project">
-              <Link
-                href="https://github.com/Khairul-2000/PetGrooming"
-                target="_blank"
-              >
-                <Image
-                  src={photos.petgrooming}
-                  alt="project-1"
-                  height={300}
-                  width={300}
-                  className="mb-[15px] rounded-md"
-                ></Image>
-              </Link>
-              <div className="flex flex-col items-center justify-center">
-                <Link
-                  href="https://pet-grooming-peach.vercel.app/"
-                  className="animate-spin cursor-pointer"
-                  target="_blank"
-                >
-                  <BsBrowserChrome size={25} />
-                </Link>
-                <h3>Pet Grooming</h3>
-                <p>
-                  A simple NextJs project that showcases a modern and sleek
-                  design for a Pet Grooming. Built with Tailwindcss and Motion.
-                </p>
-              </div>
-            </div>
-            <div className="project">
-              <Link
-                href="https://github.com/Khairul-2000/Back-Roads"
-                target="_blank"
-              >
-                <Image
-                  src={photos.project4}
-                  alt="project-1"
-                  height={300}
-                  width={300}
-                  className="mb-[15px] rounded-md"
-                ></Image>
-              </Link>
-              <div className="flex flex-col items-center justify-center">
-                <Link
-                  href="https://back-roads-webapp.netlify.app/"
-                  className="animate-spin cursor-pointer"
-                  target="_blank"
-                >
-                  <BsBrowserChrome size={25} />
-                </Link>
-                <h3>Back-Roads</h3>
-                <p>
-                  A simple HTML and CSS project that showcases a modern and
-                  sleek design for a tea shop. Built with Flexbox and Grid.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-        <div className="my-4 h-1 w-full rounded-md bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
-        {/* Education */}
-        <Section>
-          <section>
-            <h2 className="mb-10">Education</h2>
-            <div className="grid grid-cols-1 gap-2 p-10 xl:grid-cols-3">
-              <EducationCard
-                resultTitle="CGPA"
-                title="East West University"
-                descrition="Computer Science and Engineering"
-                result="3.48"
-                outOff="4.0"
-              />
-              <EducationCard
-                resultTitle="GPA"
-                title="Dr. Mahbubur Rahman Mollah College"
-                descrition="Higher Secondary Certificate"
-                result="5.0"
-                outOff="5.0"
-              />
-              <EducationCard
-                resultTitle="GPA"
-                title="Motijheel Model High School And Collage"
-                descrition="Secondary School Certificate"
-                result="5.0"
-                outOff="5.0"
-              />
-            </div>
-          </section>
-        </Section>
-        <div className="my-4 h-1 w-full rounded-md bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
-        {/* Skills */}
-        <section className="z-30 my-auto bg-black p-6 text-white shadow-lg shadow-black dark:bg-white dark:text-black">
-          <h2 className="mb-6 text-center text-yellow-300">
-            What I do <span className="font-extrabold text-yellow-400">?</span>
-          </h2>
-          <p className="text-center text-gray-500">
-            I learn those skill From my university and from online Resources
-            like Frontend Master, udemy etc.
+      {/* Skills */}
+      <div className="section">
+        <div className="section-label">
+          <h2>Skills</h2>
+          <div className="section-label-line" />
+        </div>
+        <div className="skills-section">
+          <p className="skills-intro">
+            Picked up through university coursework and platforms like Frontend
+            Masters and Udemy.
           </p>
-
-          <div className="flex flex-col items-center justify-start gap-5 sm:flex-row sm:overflow-x-scroll md:overflow-hidden">
-            <h2 className="ml-6 origin-left transform font-semibold text-white dark:text-black sm:rotate-90">
-              Skills
-              <div className="my-2 h-1 w-full rounded-md bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
-            </h2>
-            <div className="grid grid-cols-3 gap-3 p-6 sm:grid-cols-5">
-              <div className="card">
-                <Image
-                  src="https://cdn-icons-png.freepik.com/256/5968/5968242.png?uid=R32684458&ga=GA1.1.34335686.1694932062&semt=ais_hybrid"
-                  alt="css"
-                  width={100}
-                  height={100}
-                />
+          <div className="skills-groups">
+            {[
+              {
+                label: "Frontend",
+                chips: ["HTML", "CSS", "React", "TypeScript", "Next.js", "Tailwind"],
+              },
+              {
+                label: "Backend",
+                chips: ["Node.js", "Express.js", "MongoDB", "Prisma"],
+              },
+              {
+                label: "Languages",
+                chips: ["Java", "Python", "C", "C++"],
+              },
+            ].map((group) => (
+              <div className="skill-group" key={group.label}>
+                <span className="skill-group-label">{group.label}</span>
+                <div className="skill-chips">
+                  {group.chips.map((chip) => (
+                    <span className="skill-chip" key={chip}>{chip}</span>
+                  ))}
+                </div>
               </div>
-              <div className="card bg-white">
-                <Image src={photos.html} alt="css" width={150} height={150} />
-              </div>
-              <div className="card">
-                <Image src={photos.react} alt="css" width={150} height={150} />
-              </div>
-              <div className="card bg-white">
-                <Image src={photos.ts} alt="css" width={150} height={150} />
-              </div>
-              <div className="card">
-                <Image src={photos.node} alt="css" width={150} height={150} />
-              </div>
-              <div className="card bg-white">
-                <Image src={photos.java} alt="css" width={150} height={150} />
-              </div>
-              <div className="card">
-                <Image
-                  src="https://miro.medium.com/v2/resize:fit:1400/1*gxOA6-EF8P8vnYdk3Bc9bg.png"
-                  alt="css"
-                  width={150}
-                  height={150}
-                />
-              </div>
-              <div className="card bg-white">
-                <Image src={photos.python} alt="css" width={150} height={150} />
-              </div>
-              <div className="card">
-                <Image src={photos.c} alt="css" width={150} height={150} />
-              </div>
-              <div className="card">
-                <Image src={photos.cplus} alt="css" width={150} height={150} />
-              </div>
-
-              <div className="card bg-white">
-                <Image src={photos.mongo} alt="css" width={150} height={150} />
-              </div>
-              <div className="card">
-                <Image
-                  src="https://vectorwiki.com/images/ScXaS__prisma.svg"
-                  alt="css"
-                  width={150}
-                  height={150}
-                />
-              </div>
-            </div>
+            ))}
           </div>
-        </section>
-        <div className="my-4 h-1 w-full rounded-md bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
-        {/* Certification*/}
-        <section>
-          <h2 className="mb-10">Certifications</h2>
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <div className="flex flex-row items-center justify-center gap-6">
-              <Image
-                src="https://frontendmasters.com/static-assets/core/m-transparent.webp"
-                alt="fronted masters"
-                width={200}
-                height={200}
-                className="h-[140px] w-[140px] sm:h-[200px] sm:w-[200px]"
-              />
-              <div>
-                <h3>Course Completed: API Design in Node.js, v4</h3>
-                <p>Frontend Masters</p>
-                <p>Issued Oct 2024 </p>
-                <a
-                  target="_blank"
-                  href="https://static.frontendmasters.com/ud/c/c8c76b262a/AYUIUpryxz/api-design-nodejs-v4.pdf"
-                  className="my-2 flex w-44 flex-row gap-2 rounded-full border-2 border-black bg-yellow-50 p-1 px-3 dark:text-red-400"
-                >
-                  Show credential
-                  <Image
-                    src="https://cdn-icons-png.flaticon.com/128/2901/2901214.png"
-                    alt="link"
-                    width={20}
-                    height={20}
-                  />
-                </a>
-              </div>
-            </div>
-            <div className="flex flex-row items-center justify-center gap-6">
-              <Image
-                src="https://frontendmasters.com/static-assets/core/m-transparent.webp"
-                alt="fronted masters"
-                width={200}
-                height={200}
-                className="h-[140px] w-[140px] sm:h-[200px] sm:w-[200px]"
-              />
-              <div>
-                <h3>Course Completed: Introduction to Next.js 13 , v3</h3>
-                <p>Frontend Masters</p>
-                <p>Issued Oct 2024 </p>
-                <a
-                  target="_blank"
-                  href="https://static.frontendmasters.com/ud/c/c8c76b262a/IUcTZCIWvj/next-js-v3.pdf"
-                  className="my-2 flex w-44 flex-row gap-2 rounded-full border-2 border-black bg-yellow-50 p-1 px-3 dark:text-red-400"
-                >
-                  Show credential
-                  <Image
-                    src="https://cdn-icons-png.flaticon.com/128/2901/2901214.png"
-                    alt="link"
-                    width={20}
-                    height={20}
-                  />
-                </a>
-              </div>
-            </div>
-            <div className="flex flex-row items-center justify-center gap-6">
-              <Image
-                src="https://frontendmasters.com/static-assets/core/m-transparent.webp"
-                alt="fronted masters"
-                width={200}
-                height={200}
-                className="h-[140px] w-[140px] sm:h-[200px] sm:w-[200px]"
-              />
-              <div>
-                <h3 className="">
-                  Course Completed: Introduction to Node.js, v3
-                </h3>
-                <p>Frontend Masters</p>
-                <p>Issued Sep 2024 </p>
-                <a
-                  target="_blank"
-                  href="https://static.frontendmasters.com/ud/c/c8c76b262a/ehyaBEyiou/node-js-v3.pdf"
-                  className="my-2 flex w-44 flex-row gap-2 rounded-full border-2 border-black bg-yellow-50 p-1 px-3 dark:text-red-400"
-                >
-                  Show credential
-                  <Image
-                    src="https://cdn-icons-png.flaticon.com/128/2901/2901214.png"
-                    alt="link"
-                    width={20}
-                    height={20}
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </Transition>
+        </div>
+      </div>
 
-      
-
+      {/* Certifications */}
+      <div className="section">
+        <div className="section-label">
+          <h2>Certifications</h2>
+          <div className="section-label-line" />
+        </div>
+        <div className="certs-list">
+          {[
+            {
+              title: "API Design in Node.js, v4",
+              date: "Issued October 2024",
+              url: "https://static.frontendmasters.com/ud/c/c8c76b262a/AYUIUpryxz/api-design-nodejs-v4.pdf",
+            },
+            {
+              title: "Introduction to Next.js 13, v3",
+              date: "Issued October 2024",
+              url: "https://static.frontendmasters.com/ud/c/c8c76b262a/IUcTZCIWvj/next-js-v3.pdf",
+            },
+            {
+              title: "Introduction to Node.js, v3",
+              date: "Issued September 2024",
+              url: "https://static.frontendmasters.com/ud/c/c8c76b262a/ehyaBEyiou/node-js-v3.pdf",
+            },
+          ].map((cert) => (
+            <div className="cert-item" key={cert.title}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="cert-logo"
+                src="https://frontendmasters.com/static-assets/core/m-transparent.webp"
+                alt="Frontend Masters"
+              />
+              <div className="cert-body">
+                <div className="cert-source">Frontend Masters</div>
+                <div className="cert-title">{cert.title}</div>
+                <div className="cert-date">{cert.date}</div>
+              </div>
+              <Link className="cert-link" href={cert.url} target="_blank">
+                View credential
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
