@@ -107,6 +107,14 @@ const Footer = () => {
           padding-top: 1.5rem;
           border-top: 0.5px solid #f3f4f6;
         }
+
+        /* ── Dark mode overrides ── */
+        .dark .footer-wrap { border-color: rgba(255,255,255,0.1); }
+        .dark .footer-name { color: #f9fafb; }
+        .dark .footer-role { color: #71717a; }
+        .dark .footer-social-link { background: #1a202c; border-color: rgba(255,255,255,0.1); color: #9ca3af; }
+        .dark .footer-social-link:hover { background: #2d3748; color: #f9fafb; border-color: rgba(255,255,255,0.2); }
+        .dark .footer-copy { border-color: rgba(255,255,255,0.08); color: #71717a; }
       `}</style>
 
       <footer className="footer-wrap">
