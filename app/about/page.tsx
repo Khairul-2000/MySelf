@@ -108,6 +108,25 @@ const About = () => {
         .cta-primary:hover { opacity: 0.85; }
         .cta-secondary { display: inline-flex; align-items: center; gap: 7px; padding: 9px 20px; border-radius: 99px; border: 1px solid #e5e7eb; color: #374151; font-size: 13px; font-weight: 500; text-decoration: none; transition: background 0.15s; }
         .cta-secondary:hover { background: #f9fafb; }
+
+        /* ── Dark mode overrides ── */
+        .dark .about-label-line { background: rgba(255,255,255,0.1); }
+        .dark .photo-wrap { border-color: rgba(255,255,255,0.1); }
+        .dark .photo-badge { background: #1a202c; border-color: rgba(255,255,255,0.1); }
+        .dark .badge-text { color: #f9fafb; }
+        .dark .badge-sub { color: #9ca3af; }
+        .dark .stat-card { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.08); }
+        .dark .stat-value { color: #f9fafb; }
+        .dark .stat-label { color: #71717a; }
+        .dark .bio-text { color: #d1d5db; }
+        .dark .bio-text strong { color: #ffffff; }
+        .dark .bio-divider { background: rgba(255,255,255,0.08); }
+        .dark .focus-card { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.08); }
+        .dark .focus-icon { color: #d1d5db; }
+        .dark .focus-title { color: #f9fafb; }
+        .dark .focus-desc { color: #9ca3af; }
+        .dark .cta-secondary { border-color: rgba(255,255,255,0.12); color: #d1d5db; }
+        .dark .cta-secondary:hover { background: rgba(255,255,255,0.05); }
       `}</style>
 
       <div className="about-page">
@@ -153,10 +172,11 @@ const About = () => {
           {/* ── Right column: bio + focus ── */}
           <div className="bio-col">
             <p className="bio-text">
-              Hi, I&apos;m <strong>Khairul Islam</strong> — a{" "}
-              <strong>Full Stack Developer and AI Engineer</strong> from Dhaka,
-              Bangladesh. I build websites and applications with a strong focus
-              on performance, usability, and business impact.
+              Hi, I&apos;m <strong>Khairul Islam</strong> — an{" "}
+              <strong>AI Engineer</strong> from Dhaka, Bangladesh. Alongside my work in AI,
+              I have a growing interest in <strong>Full-Stack Development</strong> and
+              enjoy building modern web applications that combine intelligent features with
+              great user experiences.
             </p>
 
             <p className="bio-text">

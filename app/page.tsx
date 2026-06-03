@@ -70,6 +70,39 @@ export default function Home() {
           .cert-link { width: 100%; text-align: center; }
           .skill-group { flex-direction: column; gap: 0.5rem; }
         }
+
+        /* ── Dark mode overrides ── */
+        .dark .hero { border-color: rgba(255,255,255,0.1); }
+        .dark .hero-tag { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .dark .hero h1 em { color: #9ca3af; }
+        .dark .hero p { color: #9ca3af; }
+        .dark .section-label-line { background: rgba(255,255,255,0.1); }
+        .dark .projects-grid { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.1); }
+        .dark .project-card { background: #1a202c; }
+        .dark .project-card:hover { background: #2d3748; }
+        .dark .project-thumb { background: #2d3748; }
+        .dark .project-name { color: #f9fafb; }
+        .dark .project-link { border-color: rgba(255,255,255,0.1); color: #9ca3af; }
+        .dark .project-link:hover { background: rgba(59, 130, 246, 0.1); color: #60a5fa; border-color: transparent; }
+        .dark .project-desc { color: #9ca3af; }
+        .dark .stack-pill { border-color: rgba(255,255,255,0.1); color: #71717a; }
+        .dark .edu-card { background: #1a202c; border-color: rgba(255,255,255,0.1); }
+        .dark .edu-degree { color: #60a5fa; }
+        .dark .edu-inst { color: #f9fafb; }
+        .dark .edu-field { color: #9ca3af; }
+        .dark .edu-result { border-color: rgba(255,255,255,0.08); }
+        .dark .edu-score { color: #f9fafb; }
+        .dark .edu-max { color: #71717a; }
+        .dark .skills-section { background: #1a202c; border-color: rgba(255,255,255,0.1); }
+        .dark .skills-intro { color: #9ca3af; }
+        .dark .skill-group-label { color: #71717a; }
+        .dark .skill-chip { background: #2d3748; border-color: rgba(255,255,255,0.1); color: #d1d5db; }
+        .dark .cert-item { background: #1a202c; border-color: rgba(255,255,255,0.1); }
+        .dark .cert-logo { background: #2d3748; }
+        .dark .cert-title { color: #f9fafb; }
+        .dark .cert-date { color: #9ca3af; }
+        .dark .cert-link { border-color: #3b82f6; color: #60a5fa; }
+        .dark .cert-link:hover { background: rgba(59, 130, 246, 0.1); }
       `}</style>
 
       {/* Hero */}
