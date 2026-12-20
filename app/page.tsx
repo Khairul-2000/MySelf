@@ -10,6 +10,7 @@ import {
 import portrait from "./images/my_self.png";
 import ThemeToggle from "./theme-toggle";
 
+const newTab = { target: "_blank", rel: "noopener noreferrer" };
 const github = "https://github.com/Khairul-2000";
 const linkedin = "https://www.linkedin.com/in/khairul-islam-6a0601195/";
 const email = "kahirulislam135@gmail.com";
@@ -50,7 +51,7 @@ export default function Home() {
           <a href="#work">Work</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
-          <a href="/about.pdf">
+          <a {...newTab} href="/about.pdf">
             Résumé <FiArrowUpRight />
           </a>
         </nav>
@@ -73,10 +74,10 @@ export default function Home() {
                 <FiMail />
                 Get in touch
               </a>
-              <a href={github} aria-label="GitHub">
+              <a {...newTab} href={github} aria-label="GitHub">
                 <FiGithub />
               </a>
-              <a href={linkedin} aria-label="LinkedIn">
+              <a {...newTab} href={linkedin} aria-label="LinkedIn">
                 <FiLinkedin />
               </a>
             </div>
@@ -98,12 +99,17 @@ export default function Home() {
         <section id="work">
           <div className="heading">
             <h2>Selected work</h2>
-            <a href={github + "?tab=repositories"}>
+            <a {...newTab} href={github + "?tab=repositories"}>
               All projects <FiArrowUpRight />
             </a>
           </div>
           {projects.map((p) => (
-            <a className="project" key={p.repo} href={github + "/" + p.repo}>
+            <a
+              {...newTab}
+              className="project"
+              key={p.repo}
+              href={github + "/" + p.repo}
+            >
               <div className={"art " + p.art}>
                 <Image
                   src={"/" + p.art + ".svg"}
@@ -155,7 +161,10 @@ export default function Home() {
             <p>B.Sc. in Computer Science &amp; Engineering · CGPA 3.48/4.00</p>
             <h3 className="courses">Certifications</h3>
             <p>Multi AI Agent Systems with crewAI · DeepLearning.AI, 2025</p>
-            <a href="https://static.frontendmasters.com/ud/c/c8c76b262a/AYUIUpryxz/api-design-nodejs-v4.pdf">
+            <a
+              {...newTab}
+              href="https://static.frontendmasters.com/ud/c/c8c76b262a/AYUIUpryxz/api-design-nodejs-v4.pdf"
+            >
               API Design in Node.js, v4 · Frontend Masters, 2024{" "}
               <FiArrowUpRight />
             </a>
@@ -168,10 +177,10 @@ export default function Home() {
           {email} <FiArrowUpRight />
         </a>
         <div className="bottom">
-          <a href={github}>
+          <a {...newTab} href={github}>
             GitHub <FiArrowUpRight />
           </a>
-          <a href={linkedin}>
+          <a {...newTab} href={linkedin}>
             LinkedIn <FiArrowUpRight />
           </a>
           <a href="#top">
