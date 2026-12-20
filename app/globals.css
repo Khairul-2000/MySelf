@@ -6,6 +6,11 @@
   --line: #d8ddd7;
   --contrast: white;
 }
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 html.dark {
   --paper: #151c1a;
   --ink: #f6f4ec;
